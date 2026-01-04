@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>My Cart</title>
+<style>
+body { font-family: Arial; background:#f4f4f4; padding:20px; }
+.cart-box { background:white; padding:20px; border-radius:8px; max-width:400px; margin:auto; }
+.item { display:flex; justify-content:space-between; margin-bottom:10px; }
+.total { font-weight:bold; margin-top:15px; }
+button { background:#10b981; color:white; border:none; padding:10px; width:100%; margin-top:15px; cursor:pointer; }
+</style>
+</head>
+
+<body>
+
+<div class="cart-box">
+  <h2>Your Cart</h2>
+  <div id="cartItems"></div>
+  <div class="total" id="totalPrice"></div>
+  <button onclick="buyNow()">Buy Now</button>
+</div>
+
+<script>
+let user = JSON.parse(localStorage.getItem("user"));
+
+fetch(`http://localhost:3000/cart/${user.id}`)
+  .then(res => res.json())
+  .then(cart => {
+    let total = 0;
+    let div = document.getElementById("cartItems");
+
+    cart.forEach(item => {
+      div.innerHTML += `
+        <div class="item">
+          <span>${item.product_name}</span>
+          <span>$${item.price}</span>
+        </div>`;
+      total += item.price;
+    });
+
+    document.getElementById("totalPrice").innerText =
+      "Total: $" + total;
+  });
+</script>
+
+</body>
+</html>

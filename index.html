@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>E-Cart | Home</title>
+<style>
+body { font-family: Arial; background: #f4f4f4; margin: 0; }
+header { background: #1f2937; color: white; padding: 15px; display: flex; align-items: center; }
+.logo { font-size: 22px; font-weight: bold; }
+nav { margin-left: auto; }
+nav a { color: white; margin-left: 15px; text-decoration: none; }
+.products {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 20px;
+  padding: 20px;
+}
+
+@media (max-width: 1024px) {
+  .products { grid-template-columns: repeat(3, 1fr); }
+}
+
+@media (max-width: 600px) {
+  .products { grid-template-columns: repeat(2, 1fr); }
+}
+
+.product { background: white; padding: 15px; border-radius: 8px; }
+button { background: #3b82f6; color: white; border: none; padding: 6px; width: 100%; }
+button { color:white; border:none; padding:6px; width:100%; }
+
+a button { background:#3b82f6; }      
+a button:hover { background:#2563eb; }
+
+.product > button { background:#10b981; }  
+.product > button:hover { background:#059669; }
+
+.product img {
+  width: 100%;
+  height: 150px;        /* image height */
+  object-fit: cover;   /* image stretch aagama fit aagum */
+  border-radius: 6px;
+  margin-bottom: 10px;
+}
+.search-box {
+  display: flex;
+  align-items: center;
+  margin-left: 20px;
+}
+/* Header layout */
+header {
+  display: flex;
+  align-items: center;
+  padding: 15px;
+  background: #1f2937;
+}
+
+/* Search container */
+.search-container {
+  position: relative;
+  flex: 0.98;                 /* 👈 login varaikkum extend aagum */
+  margin: 0 20px;
+}
+
+/* Search input */
+#searchInput {
+  width: 100%;
+  padding: 10px 40px 10px 12px; /* right side space for mic */
+  border-radius: 6px;
+  border: none;
+  outline: none;
+}
+
+/* Mic inside input */
+.mic-inside {
+  position: absolute;
+  right: 2px;
+  top: 50%;
+  transform: translateY(-50%);
+  cursor: pointer;
+  font-size: 16px;
+  color: black;            /* 👈 black mic */
+}
+body {
+  font-family: 'Poppins', sans-serif;
+}
+
+#chat-icon {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background: #007bff;
+  color: white;
+  padding: 15px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 20px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+}
+
+#chat-icon {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background: #2563eb;
+  color: white;
+  padding: 15px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 20px;
+}
+
+#chat-box {
+  position: fixed;
+  bottom: 80px;
+  right: 20px;
+  width: 320px;
+  height: 420px;
+  background: white;
+  border-radius: 10px;
+  display: none;
+  flex-direction: column;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+
+#chat-header {
+  background: #2563eb;
+  color: white;
+  padding: 10px;
+  display: flex;
+  justify-content: space-between;
+}
+
+#chat-messages {
+  flex: 1;
+  padding: 10px;
+  overflow-y: auto;
+}
+
+#chat-messages .user {
+  text-align: right;
+  color: blue;
+  margin: 5px 0;
+}
+
+#chat-messages .bot {
+  text-align: left;
+  color: green;
+  margin: 5px 0;
+}
+
+#chat-input {
+  display: flex;
+  padding: 10px;
+}
+
+#chat-input input {
+  flex: 1;
+  padding: 6px;
+}
+
+.user { color: blue; }
+.bot { color: green; }
+#user-input { width: 300px; }
+
+.products {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 20px;
+}
+@media (max-width: 600px) {
+  .products {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+</style>
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+</head>
+<body>
+<header>
+<div class="logo">Shopigo</div>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+
+<div class="search-container">
+  <input 
+    type="text"
+    id="searchInput"
+    placeholder="Search products..."
+    onkeyup="searchProducts()"
+  >
+  <span class="mic-inside" onclick="startVoiceSearch()">🎤</span>
+</div>
+
+
+
+
+
+<nav>
+<a href="login.html">Login</a>
+<a href="signup.html">Signup</a>
+<a href="cart.html">Cart</a>
+<a href="profile.html">Profile</a>
+</nav>
+</header>
+
+
+<section class="products">
+<div class="product">
+<img src="images/earing.jpg" alt="Product Image">
+<h4 class="product-name">Earing</h4>
+<p>$100</p>
+<a href="product.html"><button>View Details</button></a>
+<button onclick="addToCart('Product 1',20)">Add to Cart</button>
+</div>
+<div class="product">
+<img src="images/slipper.jpg" alt="Product Image">
+<h4 class="product-name">Slipper</h4>
+<p>$350</p>
+<a href="product.html"><button>View Details</button></a>
+<button onclick="addToCart('Product 1',35)">Add to Cart</button>
+</div>
+<div class="product">
+<img src="images/watch.jpg" alt="Product Image">
+<h4 class="product-name">Watch</h4>
+<p>$500</p>
+<a href="product.html"><button>View Details</button></a>
+<button onclick="addToCart('Product 1',20)">Add to Cart</button>
+</div>
+<div class="product">
+<img src="images/ipad.jpg" alt="Product Image">
+<h4 class="product-name">ipad</h4>
+<p>$5000</p>
+<a href="product.html"><button>View Details</button></a>
+<button onclick="addToCart('Product 1',20)">Add to Cart</button>
+</div>
+<div class="product">
+<img src="images/tshirt.jpg" alt="Product Image">
+<h4 class="product-name">Tshirt</h4>
+<p>$200</p>
+<a href="product.html"><button>View Details</button></a>
+<button onclick="addToCart('Product 1',20)">Add to Cart</button>
+</div>
+<div class="product">
+<img src="images/saree.jpg" alt="Product Image">
+<h4 class="product-name">Saree</h4>
+<p>$2800</p>
+<a href="product.html"><button>View Details</button></a>
+<button onclick="addToCart('Product 1',20)">Add to Cart</button>
+</div>
+<div class="product">
+<img src="images/baggles.jpg" alt="Product Image">
+<h4 class="product-name">Banggle</h4>
+<p>$260</p>
+<a href="product.html"><button>View Details</button></a>
+<button onclick="addToCart('Product 1',20)">Add to Cart</button>
+</div>
+<div class="product">
+<img src="images/fshirt.jpg" alt="Product Image">
+<h4 class="product-name">Shirt</h4>
+<p>$500</p>
+<a href="product.html"><button>View Details</button></a>
+<button onclick="addToCart('Product 1',20)">Add to Cart</button>
+</div>
+<div class="product">
+<img src="images/kurti.jpg" alt="Product Image">
+<h4 class="product-name">kurti</h4>
+<p>$600</p>
+<a href="product.html"><button>View Details</button></a>
+<button onclick="addToCart('Product 1',20)">Add to Cart</button>
+</div>
+<div class="product">
+<img src="images/fan.jpg" alt="Product Image">
+<h4 class="product-name">fan</h4>
+<p>$2000</p>
+<a href="product.html"><button>View Details</button></a>
+<button onclick="addToCart('Product 1',20)">Add to Cart</button>
+</div>
+<div class="product">
+<img src="images/wallwatch.jpg" alt="Product Image">
+<h4 class="product-name">wallwatch</h4>
+<p>$800</p>
+<a href="product.html"><button>View Details</button></a>
+<button onclick="addToCart('Product 1',20)">Add to Cart</button>
+</div>
+<div class="product">
+<img src="images/sofa.jpg" alt="Product Image">
+<h4 class="product-name">Sofa</h4>
+<p>$5000</p>
+<a href="product.html"><button>View Details</button></a>
+<button onclick="addToCart('Product 1',20)">Add to Cart</button>
+</div>
+<div class="product">
+<img src="images/pillow.jpg" alt="Product Image">
+<h4 class="product-name">pillow</h4>
+<p>$400</p>
+<a href="product.html"><button>View Details</button></a>
+<button onclick="addToCart('Product 1',20)">Add to Cart</button>
+</div>
+<div class="product">
+<img src="images/dressing table.jpg" alt="Product Image">
+<h4 class="product-name">Dressing table</h4>
+<p>$4000</p>
+<a href="product.html"><button>View Details</button></a>
+<button onclick="addToCart('Product 1',20)">Add to Cart</button>
+</div>
+<div class="product">
+<img src="images/paint.jpg" alt="Product Image">
+<h4 class="product-name">paint</h4>
+<p>$200</p>
+<a href="product.html"><button>View Details</button></a>
+<button onclick="addToCart('Product 1',20)">Add to Cart</button>
+</div>
+<div class="product">
+<img src="images/mirror.jpg" alt="Product Image">
+<h4 class="product-name">Mirror</h4>
+<p>$6000</p>
+<a href="product.html"><button>View Details</button></a>
+<button onclick="addToCart('Product 1',20)">Add to Cart</button>
+</div>
+<div class="product">
+<img src="images/banglestand.jpg" alt="Product Image">
+<h4 class="product-name">banglestand</h4>
+<p>$240</p>
+<a href="product.html"><button>View Details</button></a>
+<button onclick="addToCart('Product 1',20)">Add to Cart</button>
+</div>
+<div class="product">
+<img src="images/bag.jpg" alt="Product Image">
+<h4 class="product-name">bag</h4>
+<p>$280</p>
+<a href="product.html"><button>View Details</button></a>
+<button onclick="addToCart('Product 1',20)">Add to Cart</button>
+</div>
+<div class="product">
+<img src="images/ring.jpg" alt="Product Image">
+<h4 class="product-name">ring</h4>
+<p>$200</p>
+<a href="product.html"><button>View Details</button></a>
+<button onclick="addToCart('Product 1',20)">Add to Cart</button>
+</div>
+<div class="product">
+<img src="images/nailpolish.jpg" alt="Product Image">
+<h4 class="product-name">nail polish</h4>
+<p>$100</p>
+<a href="product.html"><button>View Details</button></a>
+<button onclick="addToCart('Product 1',20)">Add to Cart</button>
+</div>
+<div class="product">
+<img src="images/glass.jpg" alt="Product Image">
+<h4 class="product-name">glass</h4>
+<p>$500</p>
+<a href="product.html"><button>View Details</button></a>
+<button onclick="addToCart('Product 1',20)">Add to Cart</button>
+</div>
+<div class="product">
+<img src="images/chain.jpg" alt="Product Image">
+<h4 class="product-name">Chain</h4>
+<p>$600</p>
+<a href="product.html"><button>View Details</button></a>
+<button onclick="addToCart('Product 1',20)">Add to Cart</button>
+</div>
+<div class="product">
+<img src="images/clips.jpg" alt="Product Image">
+<h4 class="product-name">Clips</h4>
+<p>$50</p>
+<a href="product.html"><button>View Details</button></a>
+<button onclick="addToCart('Product 1',20)">Add to Cart</button>
+</div>
+<div class="product">
+<img src="images/shirt.jpg" alt="Product Image">
+<h4 class="product-name">Shirt</h4>
+<p>$600</p>
+<a href="product.html"><button>View Details</button></a>
+<button onclick="addToCart('Product 1',20)">Add to Cart</button>
+</div>
+<div class="product">
+<img src="images/earing1.jpg" alt="Product Image">
+<h4 class="product-name">Earing</h4>
+<p>$240</p>
+<a href="product.html"><button>View Details</button></a>
+<button onclick="addToCart('Product 1',20)">Add to Cart</button>
+</div>
+<div class="product">
+<img src="images/bracelet.jpg" alt="Product Image">
+<h4 class="product-name">bracelet</h4>
+<p>$150</p>
+<a href="product.html"><button>View Details</button></a>
+<button onclick="addToCart('Product 1',20)">Add to Cart</button>
+</div>
+<div class="product">
+<img src="images/slipper1.jpg" alt="Product Image"><h4 class="product-name">Slipper</h4>
+<p>$200</p>
+<a href="product.html"><button>View Details</button></a>
+<button onclick="addToCart('Product 1',20)">Add to Cart</button>
+</div>
+<div class="product">
+<img src="images/shoe.jpg" alt="Product Image">
+<h4 class="product-name">Shoe</h4>
+<p>$500</p>
+<a href="product.html"><button>View Details</button></a>
+<button onclick="addToCart('Product 1',20)">Add to Cart</button>
+</div>
+<div class="product">
+<img src="images/skincare.jpg" alt="Product Image">
+<h4 class="product-name">skincare</h4>
+<p>$20</p>
+<a href="product.html"><button>View Details</button></a>
+<button onclick="addToCart('Product 1',20)">Add to Cart</button>
+</div>
+<div class="product">
+<img src="images/kurti1.jpg" alt="Product Image">
+<h4 class="product-name">kurti</h4>
+<p>$20</p>
+<a href="product.html"><button>View Details</button></a>
+<button onclick="addToCart('Product 1',20)">Add to Cart</button>
+</div>
+<div class="product">
+<img src="images/phonecase.jpg" alt="Product Image">
+<h4 class="product-name">phonecase</h4> 
+<p>$20</p>
+<a href="product.html"><button>View Details</button></a>
+<button onclick="addToCart('Product 1',20)">Add to Cart</button>
+</div>
+<div class="product">
+<img src="images/clock.jpg" alt="Product Image">
+<h4 class="product-name">clock</h4>
+<p>$20</p>
+<a href="product.html"><button>View Details</button></a>
+<button onclick="addToCart('Product 1',20)">Add to Cart</button>
+</div>
+<div class="product">
+<img src="images/book.jpg" alt="Product Image">
+<h4 class="product-name">book</h4>
+<p>$20</p>
+<a href="product.html"><button>View Details</button></a>
+<button onclick="addToCart('Product 1',20)">Add to Cart</button>
+</div>
+<div class="product">
+<img src="images/speeker.jpg" alt="Product Image">
+<h4 class="product-name">speeker</h4>
+<p>$20</p>
+<a href="product.html"><button>View Details</button></a>
+<button onclick="addToCart('Product 1',20)">Add to Cart</button>
+</div>
+<div class="product">
+<img src="images/earpots.jpg" alt="Product Image">
+<h4 class="product-name">earpots</h4>
+<p>$20</p>
+<a href="product.html"><button>View Details</button></a>
+<button onclick="addToCart('Product 1',20)">Add to Cart</button>
+</div>
+<div class="product">
+<img src="images/smartwatch.jpg" alt="Product Image">
+<h4 class="product-name">smartwatch</h4>
+<p>$20</p>
+<a href="product.html"><button>View Details</button></a>
+<button onclick="addToCart('Product 1',20)">Add to Cart</button>
+</div>
+<div class="product">
+<img src="images/laptop.jpg" alt="Product Image">
+<h4 class="product-name">Laptop</h4>
+<p>$20</p>
+<a href="product.html"><button>View Details</button></a>
+<button onclick="addToCart('Product 1',20)">Add to Cart</button>
+</div>
+<div class="product">
+<img src="images/headset.jpg" alt="Product Image">
+<h4 class="product-name">headset</h4>
+<p>$20</p>
+<a href="product.html"><button>View Details</button></a>
+<button onclick="addToCart('Product 1',20)">Add to Cart</button>
+</div>
+<div class="product">
+<img src="images/perfume.jpg" alt="Product Image">
+<h4 class="product-name">Perfume</h4>
+<p>$20</p>
+<a href="product.html"><button>View Details</button></a>
+<button onclick="addToCart('Product 1',20)">Add to Cart</button>
+</div>
+<div class="product">
+<img src="images/tv.jpg" alt="Product Image">
+<h4 class="product-name">TV</h4>
+<p>$20</p>
+<a href="product.html"><button>View Details</button></a>
+<button onclick="addToCart('Product 1',20)">Add to Cart</button>
+</div><div class="product">
+<img src="images/mouse.jpg" alt="Product Image">
+<h4 class="product-name">mouse</h4>
+<p>$20</p>
+<a href="product.html"><button>View Details</button></a>
+<button onclick="addToCart('Product 1',20)">Add to Cart</button>
+</div>
+<div class="product">
+<img src="images/router.jpg" alt="Product Image">
+<h4 class="product-name">Router</h4>
+<p>$20</p>
+<a href="product.html"><button>View Details</button></a>
+<button onclick="addToCart('Product 1',20)">Add to Cart</button>
+</div>
+<div class="product">
+<img src="images/spoon.jpg" alt="Product Image">
+<h4 class="product-name">Wooden Spoon</h4>
+<p>$20</p>
+<a href="product.html"><button>View Details</button></a>
+<button onclick="addToCart('Product 1',20)">Add to Cart</button>
+</div>
+<div class="product">
+<img src="images/bottel.jpg" alt="Product Image">
+<h4 class="product-name">bottel</h4>
+<p>$20</p>
+<a href="product.html"><button>View Details</button></a>
+<button onclick="addToCart('Product 1',20)">Add to Cart</button>
+</div>
+<div class="product">
+<img src="images/box.jpg" alt="Product Image">
+<h4 class="product-name">Box</h4>
+<p>$20</p>
+<a href="product.html"><button>View Details</button></a>
+<button onclick="addToCart('Product 1',20)">Add to Cart</button>
+</div>
+<div class="product">
+<img src="images/earing.jpg" alt="Product Image">
+<h4 class="product-name">Earing</h4>
+<p>$20</p>
+<a href="product.html"><button>View Details</button></a>
+<button onclick="addToCart('Product 1',20)">Add to Cart</button>
+</div>
+<div class="product">
+<img src="images/earing.jpg" alt="Product Image">
+<p>$20</p>
+<a href="product.html"><button>View Details</button></a>
+<button onclick="addToCart('Product 1',20)">Add to Cart</button>
+</div>
+<div class="product">
+<img src="images/earing.jpg" alt="Product Image">
+<p>$20</p>
+<a href="product.html"><button>View Details</button></a>
+<button onclick="addToCart('Product 1',20)">Add to Cart</button>
+</div>
+<div class="product">
+<img src="images/earing.jpg" alt="Product Image">
+<p>$20</p>
+<a href="product.html"><button>View Details</button></a>
+<button onclick="addToCart('Product 1',20)">Add to Cart</button>
+</div>
+<div class="product">
+<img src="images/earing.jpg" alt="Product Image">
+<p>$20</p>
+<a href="product.html"><button>View Details</button></a>
+<button onclick="addToCart('Product 1',20)">Add to Cart</button>
+</div>
+<div class="product">
+<img src="images/earing.jpg" alt="Product Image">
+<p>$20</p>
+<a href="product.html"><button>View Details</button></a>
+<button onclick="addToCart('Product 1',20)">Add to Cart</button>
+</div>
+<div class="product">
+<img src="images/earing.jpg" alt="Product Image">
+<p>$20</p>
+<a href="product.html"><button>View Details</button></a>
+<button onclick="addToCart('Product 1',20)">Add to Cart</button>
+</div>
+<div class="product">
+<img src="images/earing.jpg" alt="Product Image">
+<p>$20</p>
+<a href="product.html"><button>View Details</button></a>
+<button onclick="addToCart('Product 1',20)">Add to Cart</button>
+</div>
+<div class="product">
+<img src="images/earing.jpg" alt="Product Image">
+<p>$20</p>
+<a href="product.html"><button>View Details</button></a>
+<button onclick="addToCart('Product 1',20)">Add to Cart</button>
+</div>
+<div class="product">
+<img src="images/earing.jpg" alt="Product Image">
+<p>$20</p>
+<a href="product.html"><button>View Details</button></a>
+<button onclick="addToCart('Product 1',20)">Add to Cart</button>
+</div>
+<div class="product">
+<img src="images/earing.jpg" alt="Product Image">
+<p>$20</p>
+<a href="product.html"><button>View Details</button></a>
+<button onclick="addToCart('Product 1',20)">Add to Cart</button>
+</div>
+<div class="product">
+<img src="images/earing.jpg" alt="Product Image">
+<p>$20</p>
+<a href="product.html"><button>View Details</button></a>
+<button onclick="addToCart('Product 1',20)">Add to Cart</button>
+</div>
+<div class="product">
+<img src="images/earing.jpg" alt="Product Image">
+<p>$20</p>
+<a href="product.html"><button>View Details</button></a>
+<button onclick="addToCart('Product 1',20)">Add to Cart</button>
+</div>
+<div class="product">
+<img src="images/earing.jpg" alt="Product Image">
+<p>$20</p>
+<a href="product.html"><button>View Details</button></a>
+<button onclick="addToCart('Product 1',20)">Add to Cart</button>
+</div>
+<div class="product">
+<img src="images/earing.jpg" alt="Product Image">
+<p>$20</p>
+<a href="product.html"><button>View Details</button></a>
+<button onclick="addToCart('Product 1',20)">Add to Cart</button>
+</div>
+<div class="product">
+<img src="images/earing.jpg" alt="Product Image">
+<p>$20</p>
+<a href="product.html"><button>View Details</button></a>
+<button onclick="addToCart('Product 1',20)">Add to Cart</button>
+</div>
+<div class="product">
+<img src="images/earing.jpg" alt="Product Image">
+<p>$20</p>
+<a href="product.html"><button>View Details</button></a>
+<button onclick="addToCart('Product 1',20)">Add to Cart</button>
+</div>
+<div class="product">
+<img src="images/earing.jpg" alt="Product Image">
+<p>$20</p>
+<a href="product.html"><button>View Details</button></a>
+<button onclick="addToCart('Product 1',20)">Add to Cart</button>
+</div>
+<div class="product">
+<img src="images/earing.jpg" alt="Product Image">
+<p>$20</p>
+<a href="product.html"><button>View Details</button></a>
+<button onclick="addToCart('Product 1',20)">Add to Cart</button>
+</div>
+<div class="product">
+<img src="images/earing.jpg" alt="Product Image">
+<p>$20</p>
+<a href="product.html"><button>View Details</button></a>
+<button onclick="addToCart('Product 1',20)">Add to Cart</button>
+</div>
+<div class="product">
+<img src="images/earing.jpg" alt="Product Image">
+<p>$20</p>
+<a href="product.html"><button>View Details</button></a>
+<button onclick="addToCart('Product 1',20)">Add to Cart</button>
+</div>
+<div class="product">
+<img src="images/earing.jpg" alt="Product Image">
+<p>$20</p>
+<a href="product.html"><button>View Details</button></a>
+<button onclick="addToCart('Product 1',20)">Add to Cart</button>
+</div>
+<div class="product">
+<img src="images/earing.jpg" alt="Product Image">
+<p>$20</p>
+<a href="product.html"><button>View Details</button></a>
+<button onclick="addToCart('Product 1',20)">Add to Cart</button>
+</div>
+<div class="product">
+<img src="images/earing.jpg" alt="Product Image">
+<p>$20</p>
+<a href="product.html"><button>View Details</button></a>
+<button onclick="addToCart('Product 1',20)">Add to Cart</button>
+</div>
+<div class="product">
+<img src="images/earing.jpg" alt="Product Image">
+<p>$20</p>
+<a href="product.html"><button>View Details</button></a>
+<button onclick="addToCart('Product 1',20)">Add to Cart</button>
+</div>
+<div class="product">
+<img src="images/earing.jpg" alt="Product Image">
+<p>$20</p>
+<a href="product.html"><button>View Details</button></a>
+<button onclick="addToCart('Product 1',20)">Add to Cart</button>
+</div>
+<div class="product">
+<img src="images/earing.jpg" alt="Product Image">
+<p>$20</p>
+<a href="product.html"><button>View Details</button></a>
+<button onclick="addToCart('Product 1',20)">Add to Cart</button>
+</div>
+<div class="product">
+<img src="images/earing.jpg" alt="Product Image">
+<p>$20</p>
+<a href="product.html"><button>View Details</button></a>
+<button onclick="addToCart('Product 1',20)">Add to Cart</button>
+</div>
+<div class="product">
+<img src="images/earing.jpg" alt="Product Image">
+<p>$20</p>
+<a href="product.html"><button>View Details</button></a>
+<button onclick="addToCart('Product 1',20)">Add to Cart</button>
+</div>
+<!-- Chat Icon -->
+<div id="chat-icon" onclick="toggleChat()">💬</div>
+
+<!-- Chat Box -->
+<div id="chat-box">
+  <div id="chat-header">
+    Shopigo Assistant
+    <span onclick="toggleChat()">✖</span>
+  </div>
+
+  <div id="chat-messages"></div>
+
+  <div id="chat-input">
+    <input type="text" id="user-input" placeholder="Ask me..." />
+    <button onclick="sendMessage()">Send</button>
+  </div>
+</div>
+
+</section>
+
+<script>
+
+function addToCart(name, price) {
+  let user = JSON.parse(localStorage.getItem("user"));
+
+  if (!user) {
+    alert("Please login first");
+    window.location.href = "login.html";
+    return;
+  }
+
+  fetch("http://localhost:3000/cart", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      user_id: user.id,
+      name: name,
+      price: price
+    })
+  })
+  .then(res => res.text())
+  .then(msg => alert(msg));
+}
+
+// 🔍 TEXT SEARCH FUNCTION
+function searchProducts() {
+  let input = document.getElementById("searchInput").value.toLowerCase();
+  let products = document.querySelectorAll(".product");
+
+  products.forEach(product => {
+    let name = product.querySelector(".product-name");
+    if (!name) return;
+
+    let text = name.innerText.toLowerCase();
+    product.style.display = text.includes(input) ? "block" : "none";
+  });
+}
+// 🎤 VOICE SEARCH FUNCTION
+function startVoiceSearch() {
+  if (!('webkitSpeechRecognition' in window)) {
+    alert("Voice search not supported in this browser");
+    return;
+  }
+
+  let recognition = new webkitSpeechRecognition();
+  recognition.lang = "en-US";
+  recognition.start();
+
+  recognition.onstart = () => {
+    document.getElementById("voiceBtn").innerText = "🎙️";
+  };
+
+  recognition.onresult = (event) => {
+    let voiceText = event.results[0][0].transcript.toLowerCase();
+    document.getElementById("searchInput").value = voiceText;
+    searchProducts();   // filter products
+  };
+
+  recognition.onend = () => {
+    document.getElementById("voiceBtn").innerText = "🎤";
+  };
+}
+
+function toggleChat() {
+  const box = document.getElementById("chat-box");
+  box.style.display = box.style.display === "flex" ? "none" : "flex";
+}
+
+function addMessage(text, sender) {
+  const div = document.createElement("div");
+  div.className = sender;
+  div.innerText = text;
+  document.getElementById("chat-messages").appendChild(div);
+}
+
+async function sendMessage() {
+  const input = document.getElementById("user-input");
+  const msg = input.value.trim();
+  if (!msg) return;
+
+  addMessage(msg, "user");
+  input.value = "";
+
+  try {
+    const res = await fetch("http://127.0.0.1:8000/chat", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ message: msg })
+    });
+
+    const data = await res.json();
+    addMessage(data.reply, "bot");
+
+  } catch (err) {
+    addMessage("Chatbot not available", "bot");
+  }
+}
+
+
+
+</script>
+
+</body>
+</html>
